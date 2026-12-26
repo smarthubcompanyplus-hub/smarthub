@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Smarthub</title>
+<meta name="claude:search" content="Smarthub منصة عربية موحدة تضم متجرا سريعا للمنتجات، وخدمات للمحلات المحلية، واستوديو لمنتجات مخصصة بالذكاء الاصطناعي مثل كتب التلوين والقصص، وحلولا برمجية للشركات. سلة واحدة ودفع واحد ولوحة إدارة للطلبات. تشبه متجرا إلكترونيا مع سوق خدمات.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Smarthub: متجر سريع، وخدمات للمحلات المحلية، ومنتجات مخصصة، وحلول برمجية للشركات في مكان واحد.">
+<meta name="theme-color" content="#0f2a43">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Smarthub">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Smarthub">
+<meta property="og:description" content="متجر سريع، وخدمات للمحلات المحلية، ومنتجات مخصصة، وحلول برمجية للشركات في مكان واحد.">
+<meta property="og:image" content="https://smarthub-kmutari373-8165s-projects.vercel.app/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f9;--surf:#fff;--ink:#0f2a43;--mut:#566b7c;--line:#d8e2e9;--acc:#f2a516;--accink:#2a1c00;--teal:#1f8a83;--hero:#0f2a43;--heroink:#fff;--shadow:0 14px 40px rgba(15,42,67,.08);--radius:18px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1824;--surf:#122638;--ink:#e8f0f6;--mut:#93a7b7;--line:#25405a;--teal:#43c1b8;--hero:#0a2236}}
+:root[data-theme="dark"]{--bg:#0b1824;--surf:#122638;--ink:#e8f0f6;--mut:#93a7b7;--line:#25405a;--teal:#43c1b8;--hero:#0a2236}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.7;padding-bottom:84px}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+header.top{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 10% 10%,rgba(31,138,131,.34),transparent 38%),linear-gradient(135deg,#0b2035 0%,#104158 58%,#176b70 100%);color:var(--heroink);padding:22px 0 48px}
+header.top::before,header.top::after{position:absolute;z-index:-1;content:"";border:1px solid rgba(255,255,255,.08);border-radius:50%;pointer-events:none}
+header.top::before{width:440px;height:440px;inset-inline-start:-210px;top:80px}
+header.top::after{width:620px;height:620px;inset-inline-start:-300px;top:-10px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{font-weight:700;font-size:22px;letter-spacing:.5px}.logo b{color:var(--acc)}
+.bar .logo{opacity:1}
+.bar a{color:var(--heroink);opacity:.75;font-size:14px;text-decoration:none}
+.site-nav{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+.site-nav a{white-space:nowrap}
+.site-nav .staff-link{border:1px solid rgba(255,255,255,.24);border-radius:9px;padding:6px 10px}
+.jumpbar{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--surf) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.jumpbar nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}
+.jumpbar nav::-webkit-scrollbar{display:none}
+.jumpbar a{flex:0 0 auto;text-decoration:none;color:var(--mut);font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:99px}
+.jumpbar a:hover,.jumpbar a:focus-visible{color:var(--teal);border-color:var(--teal);outline:none}
+.theme-toggle{min-height:40px;padding:8px 12px;background:rgba(255,255,255,.12);color:var(--heroink);border:1px solid rgba(255,255,255,.2)}
+h1{font-size:clamp(32px,5.4vw,58px);line-height:1.25;letter-spacing:-1.2px;margin:0 0 14px;max-width:16em}
+.lead{color:rgba(255,255,255,.78);font-size:clamp(16px,2vw,19px);margin:0 0 20px;max-width:36em}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);border-radius:99px;padding:5px 12px;margin:0 0 16px;color:#d4f5ed;font-size:13px}
+.hero-badge::before{content:"";width:7px;height:7px;background:#65e0b0;border-radius:50%;box-shadow:0 0 14px #65e0b0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 18px;border-radius:11px;text-decoration:none;font-weight:700}
+.hero-actions .primary{background:var(--acc);color:var(--accink)}
+.hero-actions .secondary{border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.07)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:rgba(255,255,255,.075);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;color:var(--heroink);text-decoration:none;display:block;transition:transform .2s,border-color .2s,background .2s}
+.tile:hover,.tile:focus-visible{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.36);outline:2px solid var(--acc);transform:translateY(-3px)}
+.tile span{font-size:25px;display:block;margin-bottom:5px}.tile strong{display:block;font-size:15px}.tile small{color:rgba(255,255,255,.68);font-size:12.5px}
+section{padding:42px 0 8px;scroll-margin-top:76px}
+h2{font-size:clamp(21px,3vw,28px);margin:0 0 4px;letter-spacing:-.3px}.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(15,42,67,.025)}
+.card button{margin-top:auto}
+.card .e{font-size:34px}.card .n{font-weight:500}.card .p{color:var(--teal);font-weight:700}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.row{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:640px){.row.two{grid-template-columns:1fr 1fr}}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:2px}
+.field-note{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 16%,transparent)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:10px 16px;background:var(--acc);color:var(--accink);font-weight:700;transition:transform .15s,filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 5px 14px rgba(242,165,22,.2)}
+button:active{transform:translateY(0)}
+button:disabled{cursor:wait;opacity:.65;transform:none}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.pk{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pk .card{justify-content:space-between}
+#bottom{position:fixed;bottom:12px;left:50%;width:min(700px,calc(100% - 24px));transform:translateX(-50%);background:var(--surf);background:color-mix(in srgb,var(--surf) 88%,transparent);backdrop-filter:blur(18px);border:1px solid var(--line);border-color:color-mix(in srgb,var(--line) 75%,transparent);border-radius:18px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;z-index:5;box-shadow:0 12px 38px rgba(15,42,67,.18)}
+dialog{width:min(600px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:22px;background:var(--surf);color:var(--ink);padding:22px;box-shadow:0 30px 100px rgba(0,0,0,.22)}
+dialog::backdrop{background:rgba(5,15,25,.55)}
+.it{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tag{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 8px;color:var(--mut)}
+.ok{color:var(--teal);font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button.on{background:var(--acc);color:var(--accink)}.tabs button:not(.on){background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+.sc{overflow-x:auto}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.pg figure{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.pg img{width:100%;background:#fff;border-radius:8px;display:block}
+.pg figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.story-studio{margin-top:20px}
+.story-studio-header,.story-preview-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.story-studio-header h3{margin:0;font-size:21px}
+.story-studio-header p{margin:4px 0 0;color:var(--mut)}
+.story-privacy{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;margin:14px 0;background:color-mix(in srgb,var(--teal) 9%,var(--surf));border:1px solid color-mix(in srgb,var(--teal) 28%,var(--line));border-radius:12px;color:var(--mut);font-size:13px}
+.story-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);gap:16px;align-items:start}
+.story-form{display:grid;gap:10px}
+.story-photo-actions,.story-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.story-photo-hint{color:var(--mut);font-size:12px}
+.story-error{color:#c0392b;margin:0;font-size:13px}
+.story-preview-panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.story-cover{position:relative;display:grid;place-items:center;min-height:190px;overflow:hidden;border-radius:13px;background:radial-gradient(circle at 25% 28%,rgba(242,165,22,.34),transparent 28%),linear-gradient(145deg,#d8f1e6,#e2ecfa 55%,#faebd2);color:#184852}
+.story-cover-symbol{font-size:68px;line-height:1}
+.story-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-cover-badge{position:absolute;bottom:10px;inset-inline-start:10px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.9);font-size:12px}
+.story-preview-copy{padding:12px 2px 2px}
+.story-preview-copy h4{margin:2px 0 6px;font-size:19px}
+.story-preview-copy p{margin:0;color:var(--mut);font-size:14px}
+.story-page-count{display:inline-block;margin-top:10px;color:var(--teal);font-size:13px;font-weight:700}
+.story-print-document{display:none}
+.story-print-page{min-height:245mm;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:12mm 10mm;page-break-after:always;break-after:page;text-align:center}
+.story-print-page:last-child{page-break-after:auto;break-after:auto}
+.story-print-cover{align-items:center;background:linear-gradient(145deg,#f1fbf6,#edf3fc 55%,#fff5e6);border:5px double #1f8a83;border-radius:22px}
+.story-print-photo{width:95mm;height:95mm;object-fit:cover;border-radius:20px}
+.story-print-symbol{font-size:96px}
+.story-print-page h1,.story-print-page h2{max-width:none;margin:0;color:#0f2a43}
+.story-print-page p{max-width:34em;margin:0 auto;font-size:21px;line-height:2;color:#263e52}
+.story-print-page .story-print-meta{font-size:15px;color:#566b7c}
+@media(max-width:760px){.story-layout{grid-template-columns:1fr}.story-studio-header{flex-direction:column}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body.print-story{padding:0!important;background:#fff!important}
+ body.print-story> :not(#main),body.print-story #main>header,body.print-story #main>.jumpbar,
+ body.print-story #main>.w>section:not(#studio){display:none!important}
+ body.print-story #main>.w{max-width:none;padding:0}
+ body.print-story #studio{padding:0!important}
+ body.print-story #studio> :not(.story-studio){display:none!important}
+ body.print-story #studio .story-studio{display:block;border:0;padding:0;box-shadow:none}
+ body.print-story #studio .story-studio> :not(#storyPrintDoc){display:none!important}
+ body.print-story #storyPrintDoc{display:block!important}
+ .story-print-page{min-height:265mm;padding:8mm 6mm}
+ .story-print-page p{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.backend-app{min-height:calc(100vh - 40px)}
+.backend-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.backend-sidebar{position:sticky;top:16px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px}
+.backend-brand{font-weight:700;font-size:20px;margin-bottom:14px}.backend-brand b{color:var(--acc)}
+.backend-nav{display:grid;gap:6px}.backend-nav a{color:var(--ink);text-decoration:none;padding:9px 10px;border-radius:9px;font-size:14px}
+.backend-nav a:hover,.backend-nav a.active{background:var(--bg);color:var(--teal)}
+.backend-main{min-width:0}.backend-main>.backend-header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.backend-header h2{margin:0}.backend-header .sub{margin:2px 0 0}
+.backend-content .grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.backend-content .panel,.backend-content .it,.backend-content .card{background:var(--surf)}
+.backend-content .it{align-items:center}
+.app-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+.app-tools label{flex:1;max-width:420px}
+.app-tools input{background:var(--surf)}
+.order-list{display:grid;gap:12px}
+.backend-content .order-card{margin:0!important}
+.backend-content .order-card .tag{display:inline-block}
+.status-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.metric-card{min-height:110px;justify-content:space-between}
+.metric-card .p{font-size:26px}
+.form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:720px){.backend-shell{grid-template-columns:1fr}.backend-sidebar{position:static}.backend-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.backend-main>.backend-header{align-items:center}}
+.catalog-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 14px}
+.catalog-search{position:relative;max-width:440px;flex:1}
+.catalog-search input{padding-inline-start:42px;background:var(--surf);box-shadow:0 4px 18px rgba(15,42,67,.04)}
+.catalog-search::before{content:"⌕";position:absolute;inset-inline-start:14px;top:3px;color:var(--mut);font-size:24px}
+.catalog-count{color:var(--mut);font-size:13px;white-space:nowrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;color:rgba(255,255,255,.8);font-size:13px}
+.trust span{display:inline-flex;align-items:center;gap:6px}.trust span::first-letter{color:#65e0b0}
+.empty-search{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--mut)}
+.reveal{animation:rise-in .5s both}
+@keyframes rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.w{padding-inline:16px}header.top{padding:16px 0 30px}.bar{align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}.site-nav{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:14px;scrollbar-width:none}.site-nav::-webkit-scrollbar{display:none}.bar a{font-size:12px}h1{letter-spacing:-.5px}.tiles{gap:8px}.tile{padding:12px}.tile span{font-size:22px}.catalog-tools{align-items:flex-start;flex-direction:column}.catalog-search{width:100%;max-width:none}#bottom{bottom:8px}section{padding-top:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.card,button,.reveal{animation:none!important;transition:none!important}.tile:hover,.card:hover,button:hover{transform:none}}
+</style>
+</head>
+<body>
+<noscript>يلزم تفعيل JavaScript لتشغيل الموقع.</noscript>
+<div id="main">
+<header class="top"><div class="w">
+<div class="bar"><div class="logo">Smart<b>hub</b></div><nav class="site-nav" aria-label="التنقل الرئيسي"><a href="#store">المتجر</a><a href="#local">الخدمات</a><a href="#studio">تخصيص</a><a href="#track">تتبّع الطلب</a><a class="staff-link" href="#admin">دخول الموظفين</a><button class="theme-toggle" id="themeToggle" data-theme-toggle type="button" aria-label="تبديل الوضع الليلي">◐</button></nav></div>
+<div class="hero-badge">منصة واحدة لكل احتياجاتك</div>
+<h1>متجر، وخدمات محلات، ومنتجات مخصصة، وحلول برمجية في مكان واحد</h1>
+<p class="lead">اكتشف تجربة تسوق وخدمات متكاملة، مصممة لتسهّل عليك كل خطوة من الاختيار وحتى التوصيل.</p>
+<div class="hero-actions"><a class="primary" href="#store">ابدأ التسوق <span aria-hidden="true">←</span></a><a class="secondary" href="#track">تتبّع طلبك</a></div>
+<div class="tiles">
+<a class="tile" href="#store"><span>🛍️</span><strong>المتجر السريع</strong><small>منتجات مختارة</small></a>
+<a class="tile" href="#local"><span>🏪</span><strong>خدمات المحلات</strong><small>كتالوج وتصوير وطلبات</small></a>
+<a class="tile" href="#studio"><span>🎨</span><strong>استوديو التخصيص</strong><small>كتب تلوين وقصص</small></a>
+<a class="tile" href="#biz"><span>💻</span><strong>حلول الأعمال</strong><small>برمجة وأتمتة</small></a>
+</div></div></header>
+
+<div class="jumpbar"><nav class="w" aria-label="أقسام المنصة"><a href="#store">المنتجات</a><a href="#local">خدمات المحلات</a><a href="#studio">منتجات مخصصة</a><a href="#biz">حلول الأعمال</a><a href="#track">تتبّع الطلب</a></nav></div>
+
+<div class="w">
+<section id="store"><h2>المتجر السريع</h2><p class="sub">منتجات مختارة بعناية، وأسعار واضحة، وتوصيل محلي.</p><div class="catalog-tools"><label class="catalog-search" for="productSearch"><input id="productSearch" type="search" aria-label="ابحث في المنتجات" placeholder="ابحث عن منتج..." autocomplete="off"></label><span class="catalog-count" id="productCount" aria-live="polite"></span></div><div class="grid" id="products"></div><p class="empty-search" id="emptySearch" hidden>ما لقيناش منتجات مطابقة. جرّب كلمة بحث أخرى.</p></section>
+
+<section id="local"><h2>خدمات المحلات المحلية</h2><p class="sub">أضف نشاطك على المنصة واطلب تجهيز الكتالوج والتصوير.</p>
+<div class="panel"><div class="row two">
+<div><label for="lShop">اسم النشاط</label><input id="lShop" placeholder="مثال: مطعم الأصيل"></div>
+<div><label for="lSvc">الخدمة المطلوبة</label><select id="lSvc">
+<option value="صفحة نشاط على المنصة|300">صفحة نشاط على المنصة، 300 ج.م</option>
+<option value="تجهيز كتالوج منتجات|500">تجهيز كتالوج منتجات، 500 ج.م</option>
+<option value="تصوير منتجات|800">تصوير منتجات، 800 ج.م</option></select></div>
+</div><p style="margin:12px 0 0"><button id="lAdd">أضف للسلة</button></p></div></section>
+
+<section id="studio"><h2>استوديو التخصيص</h2><p class="sub">خصّصوا منتجات رقمية، أو جهّزوا قصة باسم الطفل واطبعوها PDF.</p>
+<div class="panel"><div class="row two">
+<div><label for="sKind">المنتج</label><select id="sKind">
+<option value="كتاب تلوين مخصص|120">كتاب تلوين مخصص، 120 ج.م</option>
+<option value="قصة أطفال باسم الطفل|150">قصة أطفال باسم الطفل، 150 ج.م</option>
+<option value="قالب رقمي جاهز|60">قالب رقمي جاهز، 60 ج.م</option></select></div>
+<div><label for="sName">الاسم أو الموضوع</label><input id="sName" placeholder="مثال: سلمى وعالم الفضاء"></div>
+</div><p style="margin:12px 0 0"><button id="sGen">جرّب معاينة مجانية</button> <button class="ghost" id="sAdd">أضف للسلة</button></p>
+<p id="sMsg" class="sub" style="margin:10px 0 0" role="status"></p><div class="pg" id="sOut"></div>
+<p id="sDlWrap" hidden style="margin:12px 0 0"><button class="ghost" id="sDl">حفظ المعاينة للطباعة</button></p></div>
+
+<div class="panel story-studio">
+ <div class="story-studio-header"><div><h3>حكاية باسم طفلك</h3><p>اختاروا عالم القصة وأضيفوا صورة اختيارية، ثم جهّزوا نسخة قابلة للطباعة.</p></div><span class="tag">معاينة محلية</span></div>
+ <p class="story-privacy"><span aria-hidden="true">🔒</span><span>في هذه النسخة تُجهّز القصة داخل المتصفح من قالب آمن. الاسم والعمر والاهتمامات والصورة لا تُرسل إلى أي خدمة، والصورة تبقى على جهازكم.</span></p>
+ <div class="story-layout">
+  <form class="story-form" id="storyForm">
+   <div class="row two">
+    <div><label for="storyName">اسم الطفل</label><input id="storyName" maxlength="24" autocomplete="off" placeholder="مثال: ليان" required></div>
+    <div><label for="storyAge">العمر</label><select id="storyAge"><option value="3">٣ سنوات</option><option value="4">٤ سنوات</option><option value="5" selected>٥ سنوات</option><option value="6">٦ سنوات</option><option value="7">٧ سنوات</option><option value="8">٨ سنوات</option><option value="9">٩ سنوات</option><option value="10">١٠ سنوات</option><option value="11">١١ سنة</option><option value="12">١٢ سنة</option></select></div>
+   </div>
+   <div><label for="storyInterests">ما الأشياء التي يحبها؟</label><textarea id="storyInterests" rows="2" maxlength="140" placeholder="مثال: القطط والفضاء والرسم" required></textarea></div>
+   <div><label for="storyWorld">عالم القصة</label><select id="storyWorld"><option value="garden">حديقة الأحلام</option><option value="space">رحلة النجوم</option><option value="sea">سرّ البحر</option></select></div>
+   <div><label for="storyPhoto">صورة اختيارية (JPG أو PNG أو WebP، حتى ٨ ميغابايت)</label><input id="storyPhoto" type="file" accept="image/jpeg,image/png,image/webp"><div class="story-photo-actions"><span class="story-photo-hint">الصورة للمعاينة والطباعة فقط، ولا يتم رفعها.</span><button class="ghost" id="storyPhotoRemove" type="button" hidden>إزالة الصورة</button></div></div>
+   <p id="storyError" class="story-error" role="alert"></p>
+   <p id="storyMessage" class="sub" role="status" aria-live="polite">املأوا الاسم والاهتمامات، ثم اختاروا «جهّزوا المعاينة».</p>
+   <div class="story-actions"><button type="submit">جهّزوا المعاينة</button><button class="ghost" id="storyPrint" type="button" disabled>حفظ القصة PDF</button><button class="ghost" id="storyAdd" type="button" disabled>أضيفوا القصة للسلة</button></div>
+  </form>
+  <div class="story-preview-panel" aria-live="polite">
+   <div class="story-cover"><span class="story-cover-symbol" id="storyCoverSymbol" aria-hidden="true">📖✨</span><img class="story-cover-photo" id="storyPhotoPreview" alt="معاينة صورة الطفل" hidden><span class="story-cover-badge">قصة قابلة للطباعة</span></div>
+   <div class="story-preview-copy"><span class="tag" id="storyThemeLabel">حديقة الأحلام</span><h4 id="storyPreviewTitle">حكاية بطلك الصغير</h4><p id="storyPreviewText">ستظهر هنا معاينة القصة بعد إدخال البيانات.</p><span class="story-page-count" id="storyPageCount">غلاف و٤ صفحات قصصية</span></div>
+  </div>
+ </div>
+ <div id="storyPrintDoc" class="story-print-document" hidden></div>
+</div></section>
+
+<section id="biz"><h2>حلول الأعمال والبرمجة</h2><p class="sub">للشركات والمتاجر الإلكترونية. نراجع طلبك ونرد عليك بعرض سعر نهائي.</p>
+<div class="pk" id="pk"></div></section>
+<section id="shops" hidden><h2>محلات على Smarthub</h2><p class="sub">محلات معتمدة يمكنك التعامل معها.</p><div class="grid" id="shopList"></div></section>
+<section id="track"><h2>تتبّع طلبك</h2><p class="sub">أدخل رقم الطلب الموجود في رسالة التأكيد لمعرفة حالته.</p><div class="panel"><div class="row two"><div><label for="tId">رقم الطلب</label><input id="tId" placeholder="مثال: SH-123456" autocomplete="off"></div><div style="align-self:end"><button id="tGo">عرض حالة الطلب</button></div></div><div id="tOut" role="status" style="margin-top:12px"></div></div></section>
+</div></div>
+
+<div id="admin" class="w" hidden style="padding-top:20px">
+<div class="bar" style="color:var(--ink)"><div class="logo">Smart<b>hub</b> إدارة</div><a href="#store" style="color:var(--ink)">العودة للموقع</a></div>
+<p class="sub">لوحة متصلة بقاعدة بيانات Smarthub المشتركة.</p>
+<div class="tabs" id="tabs"></div><div class="sc" id="orders"></div>
+<h2 style="margin-top:26px">المحلات المسجلة</h2><div id="shopsAdm"></div>
+</div>
+
+<div id="apps" class="w" hidden style="padding-top:20px"></div>
+<div id="bottom"><span id="sum" aria-live="polite">السلة فارغة</span><button id="open" type="button" aria-label="ابدأ التسوق">ابدأ التسوق</button></div>
+
+<dialog id="dlg"><div id="cartBody"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const closeDlg=()=>{const d=$('#dlg');d.close?d.close():d.removeAttribute('open')};
+const fmt=n=>Number(n).toLocaleString('ar-EG')+' ج.م';
+const TYPES={store:'المتجر',local:'المحلات',studio:'الاستوديو',biz:'الأعمال'};
+const PRODUCTS=[['p1','سماعة بلوتوث صغيرة',350,'🎧'],['p2','حامل هاتف للسيارة',120,'📱'],['p3','إضاءة LED مكتبية',210,'💡'],['p4','زجاجة مياه حافظة للحرارة',180,'🥤'],['p5','منظم كابلات',75,'🔌']];
+const PKGS=[['b1','إصلاح تجربة الدفع','مراجعة خطوات الشراء وإصلاح أسباب ترك السلة.',2500],['b2','أتمتة الطلبات والإشعارات','ربط الطلبات بواتساب والبريد وجداول البيانات.',4000],['b3','تهيئة بيانات الكتالوج','تنظيف المنتجات وتجهيزها للرفع على المتاجر.',1800]];
+let cart=[],orders=[],tab='store';
+try{orders=JSON.parse(localStorage.getItem('sh_orders')||'[]')}catch(e){orders=[]}
+const save=()=>{try{localStorage.setItem('sh_orders',JSON.stringify(orders))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$('#products').innerHTML=PRODUCTS.map(p=>`<div class="card"><div class="e">${p[3]}</div><div class="n">${p[1]}</div><div class="p">${fmt(p[2])}</div><button data-p="${p[0]}">أضف إلى السلة</button></div>`).join('');
+$('#pk').innerHTML=PKGS.map(p=>`<div class="card"><div class="n">${p[1]}</div><div style="color:var(--mut);font-size:14px">${p[2]}</div><div class="p">يبدأ من ${fmt(p[3])}</div><button data-b="${p[0]}">اطلب الخدمة</button></div>`).join('');
+
+function add(type,name,price){const k=type+name;const f=cart.find(i=>i.k===k);f?f.q++:cart.push({k,type,name,price,q:1});upd()}
+const total=()=>cart.reduce((s,i)=>s+i.price*i.q,0);
+function upd(){const n=cart.reduce((s,i)=>s+i.q,0);$('#sum').textContent=n?`${n} في السلة، الإجمالي ${fmt(total())}`:'السلة فارغة';$('#open').textContent=n?'راجع سلتك':'ابدأ التسوق';$('#open').setAttribute('aria-label',n?'مراجعة سلة المشتريات':'ابدأ التسوق')}
+document.addEventListener('click',e=>{
+ const p=e.target.dataset;
+ if(p.p){const x=PRODUCTS.find(a=>a[0]===p.p);add('store',x[1],x[2])}
+ if(p.b){const x=PKGS.find(a=>a[0]===p.b);add('biz',x[1],x[3])}
+});
+$('#lAdd').onclick=()=>{const s=$('#lShop').value.trim();if(!s){$('#lShop').focus();return}const[v,pr]=$('#lSvc').value.split('|');add('local',v+' - '+s,+pr)};
+$('#sAdd').onclick=()=>{const s=$('#sName').value.trim();const[v,pr]=$('#sKind').value.split('|');if(!s){$('#sName').focus();return}add('studio',v+': '+s,+pr)};
+
+let pages=[];
+$('#sGen').onclick=async()=>{
+ const s=$('#sName').value.trim(),kind=$('#sKind').value.split('|')[0],msg=$('#sMsg'),out=$('#sOut'),btn=$('#sGen');
+ if(!s){$('#sName').focus();return}
+ let sample=null;try{sample=await claude.use('sample')}catch(e){}
+ if(!sample){msg.textContent='التوليد غير متاح في هذا العرض. افتح الصفحة من حسابك على claude.ai.';return}
+ btn.disabled=true;msg.textContent='جارٍ تجهيز الصفحات، قد يستغرق دقيقة...';out.textContent='';$('#sDlWrap').hidden=true;
+ try{
+  const r=await sample.json('أنشئ 4 صفحات تلوين بسيطة للأطفال من نوع "'+kind+'" عن الموضوع: '+s+'. أعد JSON فقط بدون أي شرح بهذا الشكل: [{"title":"عنوان قصير بالعربية","svg":"<svg ...>"}]. شروط كل svg: viewBox="0 0 400 400"، خطوط سوداء سميكة فقط (stroke="#000" stroke-width="4" fill="none")، أشكال كبيرة وبسيطة ومغلقة ليسهل تلوينها، بدون نص وبدون تعبئة ألوان وبدون script.',{modelTier:'default'});
+  pages=(Array.isArray(r)?r:[]).filter(p=>p&&typeof p.svg==='string'&&p.svg.trim().startsWith('<svg')).slice(0,4);
+  if(!pages.length)throw new Error('empty');
+  pages.forEach(p=>{const f=document.createElement('figure'),i=document.createElement('img'),c=document.createElement('figcaption');
+   i.src=URL.createObjectURL(new Blob([p.svg],{type:'image/svg+xml'}));i.alt=String(p.title||'صفحة تلوين');c.textContent=String(p.title||'');f.append(i,c);out.append(f)});
+  msg.textContent='جاهزة. أعجبتك؟ أضف النسخة الكاملة للسلة.';$('#sDlWrap').hidden=false;
+ }catch(e){msg.textContent=e&&e.code==='not_granted'?'يلزم السماح بالتوليد لعرض المعاينة.':'تعذر التوليد الآن. حاول مرة أخرى.'}
+ btn.disabled=false};
+$('#sDl').onclick=async()=>{
+ let d=null;try{d=await claude.use('downloads')}catch(e){}
+ if(!d){$('#sMsg').textContent='الحفظ غير متاح في هذا العرض.';return}
+ const body=pages.map(p=>'<section><h2>'+esc(p.title||'')+'</h2><img src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p.svg)+'"></section>').join('');
+ const html='<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>Smarthub</title><style>body{font-family:Tahoma,Arial,sans-serif;text-align:center}section{page-break-after:always;padding:20px}img{width:90%;max-width:600px;border:1px solid #ccc}</style><body>'+body;
+ try{await d.save({filename:'smarthub-coloring.html',data:html});$('#sMsg').textContent='تم الحفظ. افتح الملف واطبعه.'}catch(e){if(!e||e.code!=='declined')$('#sMsg').textContent='تعذر الحفظ.'}};
+let storyPhotoUrl='',personalStory=null;
+const storyWorlds={
+ garden:{label:'حديقة الأحلام',title:'مغامرة {name} وبذرة الأمل',pages:[
+  'في صباحٍ مشرق، خرج {name} إلى حديقةٍ مليئة بالأزهار. كان يحب {interests}، فقرر أن يبدأ يومه باكتشاف شيء جديد.',
+  'بين الأوراق، وجد {name} بذرةً صغيرة تحتاج إلى عناية. وضعها في تربةٍ دافئة وسقاها، ثم اختار لها مكانًا تصله أشعة الشمس.',
+  'عاد {name} كل يوم ليراقب البذرة. تعلّم أن الأشياء الجميلة تكبر بالصبر واللطف، وأن كل خطوة صغيرة تصنع فرقًا.',
+  'كبرت النبتة وظهرت زهرةٌ جميلة. شارك {name} فرحته مع من يحب، واكتشف أن الاهتمام الصغير قد يصنع سعادةً كبيرة.'
+ ]},
+ space:{label:'رحلة النجوم',title:'رحلة {name} بين النجوم',pages:[
+  'في ليلةٍ هادئة، تأمل {name} السماء وتخيّل رحلةً بين النجوم. كان يحب {interests}، فحمل معه فضوله وابتسامةً واسعة.',
+  'ظهرت نجمةٌ لامعة ترشد {name} إلى كوكبٍ ملوّن. رحّب به أصدقاء جدد وعرّفوه على أسرار السماء الواسعة.',
+  'ساعد {name} أصدقاءه في ترتيب طريق العودة، واكتشف أن التعاون يجعل كل مغامرة أسهل وأجمل.',
+  'عاد {name} إلى بيته قبل شروق الشمس، وهو سعيد بما تعلّمه. ومنذ تلك الليلة، صار ينظر إلى النجوم ويتذكر أن لكل حلم بداية.'
+ ]},
+ sea:{label:'سرّ البحر',title:'سرّ البحر مع {name}',pages:[
+  'ذهب {name} في نزهةٍ قرب البحر، وهو يفكر في الأشياء التي يحبها: {interests}. سمع صوت الأمواج وشعر بالهدوء.',
+  'قابل {name} سلحفاةً صغيرة تبحث عن طريقها بين الصخور. سار معها بهدوء حتى وصلا إلى مكانٍ آمن مليء بالشعاب الجميلة.',
+  'اكتشف {name} أن البحر بيتٌ لكائنات كثيرة. تعلّم أن المحافظة على النظافة والرفق بالحيوانات مسؤوليةٌ جميلة.',
+  'ودّع {name} أصدقاءه الجدد وعاد سعيدًا. حمل معه ذكرى يومٍ لطيف، ووعد أن يحافظ دائمًا على جمال البحر.'
+ ]}
+};
+function resetStoryPreview(){
+ const hadStory=Boolean(personalStory);
+ personalStory=null;$('#storyError').textContent='';$('#storyPrint').disabled=true;$('#storyAdd').disabled=true;
+ $('#storyPrintDoc').hidden=true;$('#storyPrintDoc').replaceChildren();
+ if(hadStory){
+  const world=storyWorlds[$('#storyWorld').value];
+  $('#storyThemeLabel').textContent=world?world.label:'';
+  $('#storyPreviewTitle').textContent='حكاية '+($('#storyName').value.trim()||'بطلك الصغير');
+  $('#storyPreviewText').textContent='تم تعديل بيانات القصة. جهّزوا معاينة جديدة لمشاهدة التغييرات.';
+  $('#storyMessage').textContent='تغيرت البيانات، جهّزوا المعاينة من جديد.';
+ }
+}
+function setStoryPhoto(file){
+ const error=$('#storyError'),image=$('#storyPhotoPreview'),remove=$('#storyPhotoRemove');
+ if(!file){if(storyPhotoUrl)URL.revokeObjectURL(storyPhotoUrl);storyPhotoUrl='';image.removeAttribute('src');image.hidden=true;$('#storyCoverSymbol').hidden=false;remove.hidden=true;resetStoryPreview();return}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){error.textContent='اختاروا صورة بصيغة JPG أو PNG أو WebP.';$('#storyPhoto').value='';return}
+ if(file.size>8*1024*1024){error.textContent='يجب ألا يتجاوز حجم الصورة ٨ ميغابايت.';$('#storyPhoto').value='';return}
+ if(storyPhotoUrl)URL.revokeObjectURL(storyPhotoUrl);
+ storyPhotoUrl=URL.createObjectURL(file);image.src=storyPhotoUrl;image.hidden=false;$('#storyCoverSymbol').hidden=true;remove.hidden=false;error.textContent='';resetStoryPreview();
+}
+$('#storyPhoto').addEventListener('change',e=>setStoryPhoto(e.target.files&&e.target.files[0]));
+$('#storyPhotoRemove').addEventListener('click',()=>{ $('#storyPhoto').value='';setStoryPhoto(null) });
+['storyName','storyAge','storyInterests','storyWorld'].forEach(id=>{
+ $('#'+id).addEventListener('input',resetStoryPreview);
+ $('#'+id).addEventListener('change',resetStoryPreview);
+});
+$('#storyForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('#storyName').value.trim(),interests=$('#storyInterests').value.trim(),age=Number($('#storyAge').value),world=storyWorlds[$('#storyWorld').value];
+ if(!name||name.length>24){$('#storyError').textContent='اكتبوا اسم الطفل في حدود ٢٤ حرفًا.';$('#storyName').focus();return}
+ if(!interests||interests.length>140){$('#storyError').textContent='اكتبوا اهتمامًا واحدًا على الأقل في حدود ١٤٠ حرفًا.';$('#storyInterests').focus();return}
+ if(!Number.isInteger(age)||age<3||age>12||!world){$('#storyError').textContent='تحققوا من العمر وعالم القصة المختار.';return}
+ const fill=value=>value.replaceAll('{name}',name).replaceAll('{interests}',interests);
+ personalStory={name,age,theme:world.label,title:fill(world.title),pages:world.pages.map(fill)};
+ $('#storyThemeLabel').textContent=world.label;$('#storyPreviewTitle').textContent=personalStory.title;
+ $('#storyPreviewText').textContent=personalStory.pages[0];$('#storyPageCount').textContent='غلاف و٤ صفحات قصصية';
+ const doc=$('#storyPrintDoc');doc.replaceChildren();
+ const cover=document.createElement('article');cover.className='story-print-page story-print-cover';
+ if(storyPhotoUrl){const photo=document.createElement('img');photo.className='story-print-photo';photo.src=storyPhotoUrl;photo.alt='صورة بطل الحكاية';cover.append(photo)}
+ else{const symbol=document.createElement('div');symbol.className='story-print-symbol';symbol.textContent='📖✨';cover.append(symbol)}
+ const coverTitle=document.createElement('h1');coverTitle.textContent=personalStory.title;
+ const coverMeta=document.createElement('p');coverMeta.className='story-print-meta';coverMeta.textContent='حكاية مخصّصة لعمر '+new Intl.NumberFormat('ar-EG').format(age)+([11,12].includes(age)?' سنة':' سنوات');
+ cover.append(coverTitle,coverMeta);doc.append(cover);
+ personalStory.pages.forEach((text,index)=>{
+  const page=document.createElement('article');page.className='story-print-page';
+  const heading=document.createElement('h2');heading.textContent=personalStory.title;
+  const number=document.createElement('span');number.className='story-print-meta';number.textContent='الصفحة '+(index+1);
+  const paragraph=document.createElement('p');paragraph.textContent=text;
+  page.append(number,heading,paragraph);doc.append(page);
+ });
+ $('#storyError').textContent='';$('#storyMessage').textContent='اكتملت المعاينة المحلية؛ يمكنكم حفظها PDF أو إضافة المنتج للسلة.';
+ $('#storyPrintDoc').hidden=false;$('#storyPrint').disabled=false;$('#storyAdd').disabled=false;
+});
+$('#storyPrint').addEventListener('click',()=>{
+ if(!personalStory){$('#storyMessage').textContent='جهّزوا المعاينة أولًا.';return}
+ $('#storyPrintDoc').hidden=false;document.body.classList.add('print-story');
+ const finish=()=>{document.body.classList.remove('print-story');$('#storyPrintDoc').hidden=true};
+ window.addEventListener('afterprint',finish,{once:true});
+ try{window.print()}catch(e){window.removeEventListener('afterprint',finish);finish();$('#storyMessage').textContent='تعذرت الطباعة في هذا المتصفح.'}
+});
+$('#storyAdd').addEventListener('click',()=>{
+ if(!personalStory){$('#storyMessage').textContent='جهّزوا المعاينة أولًا.';return}
+ const option=[...$('#sKind').options].find(item=>item.value.split('|')[0]==='قصة أطفال باسم الطفل');
+ const price=option&&Number(option.value.split('|')[1]);
+ if(!Number.isFinite(price)){ $('#storyMessage').textContent='منتج القصة غير متاح حاليًا في الكتالوج.';return}
+ add('studio','قصة أطفال باسم الطفل',price);
+ $('#storyMessage').textContent='أُضيف منتج القصة للسلة. بيانات الطفل والصورة لم تُرسل مع الطلب.';
+});
+window.addEventListener('pagehide',()=>{if(storyPhotoUrl)URL.revokeObjectURL(storyPhotoUrl)});
+$('#tGo').onclick=()=>{ld();const id=$('#tId').value.trim().toUpperCase(),o=orders.find(x=>x.id===id),b=$('#tOut');
+ if(!o){b.textContent='لم نجد طلبا بهذا الرقم. تأكد من الرقم وحاول مرة أخرى.';return}
+ const ks=Object.keys(ST),cur=ks.indexOf(o.st||'new');
+ b.innerHTML=ks.map((k,i)=>`<div class="it" style="${i<=cur?'':'opacity:.45'}"><span>${i<=cur?'✓':'○'} ${ST[k]}</span></div>`).join('')};
+function shopsPub(){const l=shops.filter(s=>s.st==='approved');$('#shops').hidden=!l.length;
+ $('#shopList').innerHTML=l.map(s=>`<div class="card"><div class="n">${esc(s.n)}</div><span class="tag" style="align-self:flex-start">${esc(s.c)}</span><small style="color:var(--mut)">${esc(s.d||'')}</small></div>`).join('')}
+function cartView(msg){
+ const b=$('#cartBody');
+ if(msg){b.innerHTML=`<h3 class="ok">${msg}</h3><p>سنتواصل معك على الهاتف أو واتساب لتأكيد التفاصيل. احتفظ برقم الطلب لتتبعه من قسم تتبع طلبك.</p><button id="cl">إغلاق</button>`;$('#cl').onclick=()=>closeDlg();return}
+ if(!cart.length){b.innerHTML='<h3>السلة فارغة</h3><p class="sub">أضف منتجا أو خدمة من أي قسم.</p><button id="cl">إغلاق</button>';$('#cl').onclick=()=>closeDlg();return}
+ b.innerHTML=`<h3 style="margin-top:0">سلتك</h3>`+cart.map((i,x)=>`<div class="it"><div>${esc(i.name)} <span class="tag">${TYPES[i.type]}</span><br><small style="color:var(--mut)">${fmt(i.price)}</small></div><span style="display:flex;gap:6px;align-items:center"><button class="ghost" data-m="${x}" aria-label="تقليل">−</button><b>${i.q}</b><button class="ghost" data-pl="${x}" aria-label="زيادة">+</button><button class="ghost" data-r="${x}" aria-label="حذف">حذف</button></span></div>`).join('')+
+ `<p style="font-weight:700">الإجمالي: ${fmt(total())}</p>
+ <div class="row"><div><label for="cN">الاسم</label><input id="cN"></div><div><label for="cP">رقم الهاتف</label><input id="cP" inputmode="tel"></div>
+ <div><label for="cA">العنوان أو ملاحظات الطلب</label><textarea id="cA" rows="2"></textarea></div>
+ <div><label for="cPay">طريقة الدفع</label><select id="cPay"><option>الدفع عند الاستلام</option></select><small class="field-note">الدفع الإلكتروني غير متاح حاليًا.</small></div></div>
+ <p id="err" style="color:#c0392b;margin:8px 0 0"></p><p><button id="go">تأكيد الطلب</button> <button class="ghost" id="cl">إغلاق</button></p>`;
+ b.querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{cart.splice(+x.dataset.r,1);upd();cartView()});
+ b.querySelectorAll('[data-pl]').forEach(x=>x.onclick=()=>{cart[+x.dataset.pl].q++;upd();cartView()});
+ b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{const i=cart[+x.dataset.m];i.q--;if(i.q<1)cart.splice(+x.dataset.m,1);upd();cartView()});
+ $('#cl').onclick=()=>closeDlg();
+ $('#go').onclick=()=>{const n=$('#cN').value.trim(),ph=$('#cP').value.trim();
+  if(!n||ph.replace(/\D/g,'').length<8){$('#err').textContent='اكتب الاسم ورقم هاتف صحيحا.';return}
+  const o={id:'SH-'+Date.now().toString().slice(-6),at:new Date().toLocaleString('ar-EG'),n,ph,a:$('#cA').value.trim(),pay:$('#cPay').value,items:cart,total:total()};
+  orders.unshift(o);save();cart=[];upd();cartView('تم استلام طلبك رقم '+o.id)};
+}
+$('#open').onclick=()=>{if(!cart.length){$('#store').scrollIntoView({behavior:'smooth'});$('#productSearch').focus({preventScroll:true});return}cartView();const d=$('#dlg');d.showModal?d.showModal():d.setAttribute('open','')};
+
+function adminView(){
+ $('#tabs').innerHTML=Object.entries(TYPES).map(([k,v])=>{const c=orders.filter(o=>o.items.some(i=>i.type===k)).length;return `<button class="${k===tab?'on':''}" data-t="${k}">${v} (${c})</button>`}).join('');
+ $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;adminView()});
+ const list=orders.filter(o=>o.items.some(i=>i.type===tab));
+ $('#orders').innerHTML=list.length?list.map(o=>`<div class="card" style="margin-bottom:10px"><div><b>${o.id}</b> <span class="tag">${esc(o.at)}</span> <span class="tag">${ST[o.st||'new']}</span></div><div>${esc(o.n)} - ${esc(o.ph)}</div><div style="color:var(--mut);font-size:14px">${esc(o.a||'')} | ${esc(o.pay)}</div>${o.items.filter(i=>i.type===tab).map(i=>`<div>• ${esc(i.name)} × ${i.q}</div>`).join('')}<div class="p">إجمالي الطلب: ${fmt(o.total)}</div></div>`).join(''):'<p class="sub">لا توجد طلبات في هذا القسم بعد.</p>';
+}
+const ST={new:'جديد',accepted:'تم القبول',ready:'جاهز للتوصيل',picked:'مع المندوب',delivered:'تم التسليم'};
+let shops=[];
+function ld(){try{orders=JSON.parse(localStorage.getItem('sh_orders')||'[]')}catch(e){orders=[]}try{shops=JSON.parse(localStorage.getItem('sh_shops')||'[]')}catch(e){shops=[]}}
+const svS=()=>{try{localStorage.setItem('sh_shops',JSON.stringify(shops))}catch(e){}};
+function ordCard(o,btn){return `<div class="card" style="margin-bottom:10px"><div><b>${esc(o.id)}</b> <span class="tag">${ST[o.st||'new']}</span></div><div>${esc(o.n)} - <a href="tel:${esc(o.ph)}" style="color:var(--teal)">${esc(o.ph)}</a></div><div style="color:var(--mut);font-size:14px">${esc(o.a||'بدون عنوان')} | ${esc(o.pay)}</div>${o.items.map(i=>`<div>• ${esc(i.name)} × ${i.q}</div>`).join('')}<div class="p">${fmt(o.total)}</div>${btn}</div>`}
+function shell(t,s,b){
+ const h=location.hash;
+ $('#apps').innerHTML=`<div class="backend-app backend-shell">
+  <aside class="backend-sidebar">
+   <div class="backend-brand">Smart<b>hub</b></div>
+   <nav class="backend-nav" aria-label="صفحات لوحة التحكم">
+    <a class="${h==='#merchant'?'active':''}" href="#merchant">تطبيق المحلات</a>
+    <a class="${h==='#driver'?'active':''}" href="#driver">تطبيق المندوب</a>
+    <a class="${h==='#collector'?'active':''}" href="#collector">جمع البيانات</a>
+    <a class="${h==='#admin'?'active':''}" href="#admin">الإدارة</a>
+    <a href="#store">العودة للموقع</a>
+   </nav>
+  </aside>
+  <main class="backend-main">
+   <header class="backend-header"><div><h2>${esc(t)}</h2><p class="sub">${esc(s)}</p></div><button class="ghost theme-toggle" data-theme-toggle type="button" aria-label="تبديل الوضع الليلي">◐</button></header>
+   <div class="backend-content">${b}</div>
+  </main>
+ </div>`;
+}
+const bt=(id,s,t)=>`<button data-o="${id}" data-s="${s}">${t}</button>`;
+function renderApp(h){
+ if(h==='#merchant'){const l=orders.filter(o=>['new','accepted'].includes(o.st||'new'));
+  shell('تطبيق المحلات','الطلبات الواردة: اقبل الطلب ثم جهّزه للمندوب.',l.length?l.map(o=>ordCard(o,(o.st||'new')==='new'?bt(o.id,'accepted','قبول الطلب'):bt(o.id,'ready','جاهز للتسليم للمندوب'))).join(''):'<p class="sub">لا توجد طلبات واردة الآن.</p>')}
+ else if(h==='#driver'){const l=orders.filter(o=>['ready','picked'].includes(o.st)),d=orders.filter(o=>o.st==='delivered').length;
+  shell('تطبيق المندوب',`مهام التوصيل الجاهزة. تم تسليم ${d} طلب.`,l.length?l.map(o=>ordCard(o,o.st==='ready'?bt(o.id,'picked','استلمت الطلب'):bt(o.id,'delivered','تم التسليم للعميل'))).join(''):'<p class="sub">لا توجد مهام الآن.</p>')}
+ else{shell('جمع بيانات المحلات','سجّل بيانات أي محل تزوره، وتراجعها الإدارة وتعتمدها.',`<div class="panel"><div class="row two"><div><label for="kN">اسم المحل</label><input id="kN"></div><div><label for="kC">النشاط</label><select id="kC"><option>مطعم</option><option>بقالة</option><option>صيدلية</option><option>ملابس</option><option>خدمات</option><option>أخرى</option></select></div><div><label for="kT">هاتف المحل</label><input id="kT" inputmode="tel"></div><div><label for="kD">العنوان</label><input id="kD"></div></div><div style="margin-top:10px"><label for="kO">ملاحظات (أوقات العمل، التوصيل، المنتجات)</label><textarea id="kO" rows="2"></textarea></div><p id="kE" style="color:#c0392b;margin:8px 0 0"></p><p><button id="kS">حفظ بيانات المحل</button></p></div><h3>آخر ما تم تسجيله</h3>`+(shops.length?shops.slice(0,10).map(s=>`<div class="it"><div>${esc(s.n)} <span class="tag">${esc(s.c)}</span></div><span class="tag">${s.st==='pending'?'بانتظار الاعتماد':'معتمد'}</span></div>`).join(''):'<p class="sub">لا توجد بيانات بعد.</p>'));
+  $('#kS').onclick=()=>{const n=$('#kN').value.trim(),t=$('#kT').value.trim();if(!n||t.replace(/\D/g,'').length<8){$('#kE').textContent='اكتب اسم المحل ورقم هاتف صحيحا.';return}
+   shops.unshift({id:'S'+Date.now().toString().slice(-6),n,c:$('#kC').value,t,d:$('#kD').value.trim(),o:$('#kO').value.trim(),st:'pending'});svS();route()}}
+}
+function shopsAdm(){const b=$('#shopsAdm');b.innerHTML=shops.length?shops.map(s=>`<div class="it"><div>${esc(s.n)} <span class="tag">${esc(s.c)}</span> <span class="tag">${s.st==='pending'?'بانتظار الاعتماد':'معتمد'}</span><br><small style="color:var(--mut)">${esc(s.t)} | ${esc(s.d||'')}</small></div>${s.st==='pending'?`<button data-sh="${s.id}">اعتماد</button>`:''}</div>`).join(''):'<p class="sub">لم يسجل أي محل بعد.</p>'}
+document.addEventListener('click',e=>{const p=e.target.dataset;
+ if(p.o){const o=orders.find(x=>x.id===p.o);if(o){o.st=p.s;save();route()}}
+ if(p.sh){const s=shops.find(x=>x.id===p.sh);if(s){s.st='approved';svS();route()}}});
+function route(){const h=location.hash;ld();const a=h==='#admin',ap=['#merchant','#driver','#collector'].includes(h);
+ $('#admin').hidden=!a;$('#apps').hidden=!ap;$('#main').hidden=a||ap;$('#bottom').hidden=a||ap;
+ if(a){adminView();shopsAdm()}if(ap)renderApp(h);if(!a&&!ap)shopsPub()}
+addEventListener('hashchange',route);route();
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  let theme = 'light';
+  try {
+    theme = localStorage.getItem('sh_theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (_) {}
+  const apply = value => {
+    root.dataset.theme = value;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+      button.textContent = value === 'dark' ? '☀' : '◐';
+      button.setAttribute('aria-label', value === 'dark' ? 'استخدام الوضع النهاري' : 'استخدام الوضع الليلي');
+    });
+  };
+  apply(theme);
+  document.addEventListener('click', event => {
+    if (!event.target.closest('[data-theme-toggle]')) return;
+    theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('sh_theme', theme); } catch (_) {}
+    apply(theme);
+  });
+})();
+</script>
+<script src="cloud.js"></script>
+<script>
+(() => {
+  const input = document.getElementById('productSearch');
+  const list = document.getElementById('products');
+  const count = document.getElementById('productCount');
+  const empty = document.getElementById('emptySearch');
+  const normalize = value => value.trim().toLocaleLowerCase('ar');
+  const filter = () => {
+    const query = normalize(input.value);
+    const cards = [...list.querySelectorAll('.card')];
+    let visible = 0;
+    cards.forEach(card => {
+      const matches = normalize(card.textContent).includes(query);
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+    count.textContent = `${visible.toLocaleString('ar-EG')} من ${cards.length.toLocaleString('ar-EG')} منتجات`;
+    empty.hidden = visible > 0;
+    empty.textContent = query ? 'ما لقيناش منتجات مطابقة. جرّب كلمة بحث أخرى.' : 'لا توجد منتجات متاحة حاليًا.';
+  };
+  input.addEventListener('input', filter);
+  new MutationObserver(filter).observe(list, { childList: true });
+  filter();
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+</body>
+</html>
